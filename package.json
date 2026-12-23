@@ -1,0 +1,26 @@
+{
+  "name": "ai-voice-mock-interview",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI voice mock interview — MERN (MongoDB, Express, React, Node)",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm run dev --workspace server",
+    "dev:client": "npm run dev --workspace client",
+    "build": "npm run build --workspace client",
+    "start": "npm start --workspace server",
+    "test": "npm test --workspace server",
+    "test:smoke": "node --env-file-if-exists=.env server/tests/api-smoke.mjs",
+    "lint": "npm run lint --workspace client"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

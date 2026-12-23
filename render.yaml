@@ -1,0 +1,21 @@
+# Render Blueprint: one Node web service (Express API + built React app).
+# MongoDB: create a free MongoDB Atlas cluster and paste its connection string into MONGODB_URI.
+services:
+  - type: web
+    name: ai-mock-interview
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false   # set in the dashboard; never committed
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false

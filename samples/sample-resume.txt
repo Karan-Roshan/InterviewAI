@@ -1,0 +1,26 @@
+ALEX SAMPLE — Full Stack Developer (fictional candidate for demos)
+alex.sample@example.com · github.com/example
+
+SUMMARY
+Full stack developer with 2 years of experience building web apps with React, Node.js and PostgreSQL.
+
+SKILLS
+Languages: JavaScript, TypeScript, SQL, Python
+Frontend: React, Redux, Next.js, HTML, CSS, Tailwind CSS
+Backend: Node.js, Express, REST APIs, GraphQL
+Databases: PostgreSQL, MongoDB, Redis
+Tools: Git, Docker, AWS, GitHub Actions (CI/CD)
+
+EXPERIENCE
+Software Engineer, Example Labs (2024 – present)
+- Built a React + Express dashboard used by 5,000 monthly users; cut page load time by 40% with code splitting and caching.
+- Designed REST APIs in Node.js backed by PostgreSQL; added indexes that reduced slow queries from 2 s to 150 ms.
+- Containerised services with Docker and set up CI/CD with GitHub Actions.
+- Mentored two interns and led weekly code reviews in an Agile team.
+
+PROJECTS
+Realtime Chat App — Node.js, Socket.IO, Redis pub/sub, MongoDB.
+Algorithm Visualiser — React app that animates sorting and graph algorithms (data structures practice).
+
+EDUCATION
+B.Tech in Computer Science, Example University (2024)

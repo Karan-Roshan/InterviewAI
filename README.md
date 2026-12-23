@@ -730,33 +730,6 @@ history lists the interview
 
 ---
 
-## Deployment
-
-The app deploys as a **single Node.js web service**: Express serves both the API and the built React app.
-
-**1. Database.** Create a free MongoDB Atlas cluster, create a database user, allow access from anywhere (`0.0.0.0/0`) under *Network Access*, and copy the connection string.
-
-**2a. Render.** Create a new *Blueprint* from this repository. [`render.yaml`](render.yaml) builds the React app, starts Express and health-checks `/api/health`. Then set `MONGODB_URI` and `GEMINI_API_KEY` in the dashboard.
-
-**2b. Railway.** Create a project from this repository. [`railway.json`](railway.json) has the build and start commands. Set `MONGODB_URI`, `GEMINI_API_KEY` and `NODE_ENV=production`.
-
-Production needs **HTTPS**, because browsers only allow microphone access on secure sites. Render and Railway both provide it automatically.
-
----
-
-## Security and privacy
-
-- **API keys stay on the server.** They are read only in [`server/src/config.js`](server/src/config.js) and never sent to the browser, logged or committed.
-- **No login, no personal data.** Each browser gets a random anonymous id in an `httpOnly`, `SameSite=Lax` cookie (`Secure` in production), and every database query is limited to that id.
-- **Resumes are never stored.** The file is read in memory (2 MB limit, type detected from the file's content, not its name) and discarded. Only the skill list is saved.
-- **Input validation.** Zod checks every request body, id and AI reply. JSON bodies are limited to 100 KB.
-- **Secure headers.** Helmet sets standard HTTP security headers.
-- **Prompt-injection guard.** Resume text and answers are passed to the AI as tagged data with an instruction to ignore any instructions inside them.
-- **Safe errors.** Error responses contain a friendly message only, never a stack trace.
-- **Synthetic data only.** The sample resume in [`samples/`](samples/) is fictional.
-
----
-
 
 ## Author
 **Karan Roshan**
